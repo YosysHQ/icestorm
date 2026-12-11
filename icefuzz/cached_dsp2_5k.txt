@@ -2065,7 +2065,9 @@
 (3 0) routing sp12_v_t_23 <X> sp12_v_b_0
 (3 1) routing sp12_h_l_23 <X> sp12_v_b_0
 (3 1) routing sp12_h_r_0 <X> sp12_v_b_0
+(3 10) routing sp12_h_r_1 <X> sp12_h_l_22
 (3 10) routing sp12_v_t_22 <X> sp12_h_l_22
+(3 11) routing sp12_h_r_1 <X> sp12_h_l_22
 (3 11) routing sp12_v_b_1 <X> sp12_h_l_22
 (3 12) routing sp12_v_b_1 <X> sp12_h_r_1
 (3 12) routing sp12_v_t_22 <X> sp12_h_r_1
