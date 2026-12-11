@@ -891,6 +891,8 @@ class iceconfig:
             if self.device == "5k" or self.device == "u4k":
                 add_seed_segments(idx, tile, ipcon_5k_db)
         for padin, pio in enumerate(self.padin_pio_db()):
+            if pio is None:
+                continue
             s1 = (pio[0], pio[1], "padin_%d" % pio[2])
             s2 = (pio[0], pio[1], "glb_netwk_%d" % padin)
             if s1 in seed_segments or (pio[0], pio[1]) in all_from_tiles:
@@ -2278,8 +2280,8 @@ padin_pio_db = {
         (13, 21, 0), #2 fixed
         (13,  0, 0), #3 fixed
         
-        (19, 21, 0), #These two are questionable, but keep the order correct
-        ( 6, 21, 0), #They may need to be fixed if other package options are added.
+        None, #4 HSOSC, no pad
+        None, #5 LSOSC, no pad
 
         (12,  0, 1), #6 fixed
         (12, 21, 1), #7 fixed
@@ -2290,8 +2292,8 @@ padin_pio_db = {
         (13, 31, 0), #2 fixed
         (13,  0, 0), #3 fixed
         
-        (19, 31, 0), #These two are questionable, but keep the order correct
-        ( 6, 31, 0), #They may need to be fixed if other package options are added.
+        None, #4 HFOSC, no pad
+        None, #5 LFOSC, no pad
 
         (12,  0, 1), #6 fixed
         (12, 31, 1), #7 fixed
@@ -2302,8 +2304,8 @@ padin_pio_db = {
 
         (13, 21, 0), # 2 ok
         (13,  0, 0), # 3 unclear
-        (19, 21, 0), # 4 HFOSC unclear
-        ( 6, 21, 0), # 5 LFOSC unclear
+        None,        # 4 HFOSC, no pad
+        None,        # 5 LFOSC, no pad
         (12,  0, 1), # 6 unclear
         (12, 21, 1), # 7 ok
     ],

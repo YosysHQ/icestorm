@@ -1060,6 +1060,8 @@ class IOBlock:
 
             glb_net = int(fields[2][10:])
             padin_loc = self.tile.ic.padin_pio_db()[glb_net]
+            if padin_loc is None:
+                raise ParseError("GLOBAL_BUFFER_OUTPUT not valid for glb_netwk_{}: it has no pad".format(glb_net))
 
             if padin_loc != (self.tile.x, self.tile.y, self.index):
                 raise ParseError("""\

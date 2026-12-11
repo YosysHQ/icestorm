@@ -211,6 +211,8 @@ for bit in ic.extra_bits:
     if entry[0] == "padin_glb_netwk":
         glb = int(entry[1])
         pin_entry = ic.padin_pio_db()[glb]
+        if pin_entry is None:
+            continue
         if pin_entry in iocells_pll:
             pll_gbuf[pin_entry] = (pin_entry[0], pin_entry[1], "padin_%d" % pin_entry[2])
             extra_segments.append(pll_gbuf[pin_entry])
