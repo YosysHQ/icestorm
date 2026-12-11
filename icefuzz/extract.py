@@ -21,7 +21,7 @@ for filename in sys.argv[1:]:
                 cur_text_db = set()
                 ignore = False
             elif line.startswith("IO"):
-                match = re.match("IO_Tile_(\d+)_(\d+)", line)
+                match = re.match(r"IO_Tile_(\d+)_(\d+)", line)
                 assert match
                 max_x = max(max_x, int(match.group(1)))
                 max_y = max(max_y, int(match.group(2)))
@@ -89,9 +89,9 @@ def logic_op_prefix(match):
 
 for tile_type in text_db:
     for line in text_db[tile_type]:
-        line = re.sub(" T_(\d+)_(\d+)\.logic_op_", logic_op_prefix, line)
-        line = re.sub(" T_\d+_\d+\.", " ", line)
-        m = re.match(" *(\([\d ]+\)) +\([\d ]+\) +\([\d ]+\) +(.*\S)", line)
+        line = re.sub(r" T_(\d+)_(\d+)\.logic_op_", logic_op_prefix, line)
+        line = re.sub(r" T_\d+_\d+\.", " ", line)
+        m = re.match(r" *(\([\d ]+\)) +\([\d ]+\) +\([\d ]+\) +(.*\S)", line)
         if m: db.add("%s %s %s" % (tile_type, m.group(1), m.group(2)))
 
 for line in sorted(db):

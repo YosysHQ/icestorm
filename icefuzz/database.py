@@ -64,11 +64,11 @@ def read_database(filename, tile_type):
                     line[1] = re.sub(r"glb_netwk_", "1k_glb_netwk_", line[1])
                 raw_db.append((bit, (line[0], line[1])))
             elif line[0] == "Cascade":
-                match = re.match("LH_LC0(\d)_inmux02_5", line[1])
+                match = re.match(r"LH_LC0(\d)_inmux02_5", line[1])
                 if match:
                     raw_db.append((bit, ("buffer", "wire_logic_cluster/lc_%d/lout" % (int(match.group(1))-1), "input_2_%s" % match.group(1))))
                 else:
-                    match = re.match("MEMT_LC\d+_inmux\d+_bram_cbit_(\d+)", line[1])
+                    match = re.match(r"MEMT_LC\d+_inmux\d+_bram_cbit_(\d+)", line[1])
                     if match:
                         raw_db.append((bit, ("RamCascade", "CBIT_%d" % int(match.group(1)))))
                     else:

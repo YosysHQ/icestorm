@@ -46,7 +46,7 @@ for idx in range(num):
                     .PULLUP(1'b %s),
                     .NEG_TRIGGER(1'b %s),
                     .IO_STANDARD("SB_LVCMOS")
-                ) \pin[%d]_gb_io (
+                ) \\pin[%d]_gb_io (
                     .PACKAGE_PIN(pin[%d]),
                     .LATCH_INPUT_VALUE(latch_in),
                     .CLOCK_ENABLE(clk_en),
