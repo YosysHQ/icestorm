@@ -631,13 +631,14 @@ void FpgaConfig::read_ascii(std::istream &ifs, bool nosleep, int freqrange_num)
 	this->warmboot = "enabled";
 
 	bool reuse_line = true;
-	string line, command;
+	string line;
 
 	while (reuse_line || getline(ifs, line))
 	{
 		reuse_line = false;
 
 		std::istringstream is(line);
+		string command;
 		is >> command;
 
 		if (command.empty())
