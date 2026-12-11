@@ -414,9 +414,11 @@ if lookup_symbols:
     text_func.append("")
 
 #print(nets)
-wb_boot = seg_to_net(icebox.warmbootinfo_db[ic.device]["BOOT"], "")
-wb_s0 = seg_to_net(icebox.warmbootinfo_db[ic.device]["S0"], "")
-wb_s1 = seg_to_net(icebox.warmbootinfo_db[ic.device]["S1"], "")
+wb_boot = wb_s0 = wb_s1 = ""
+if ic.device in icebox.warmbootinfo_db:
+    wb_boot = seg_to_net(icebox.warmbootinfo_db[ic.device]["BOOT"], "")
+    wb_s0 = seg_to_net(icebox.warmbootinfo_db[ic.device]["S0"], "")
+    wb_s1 = seg_to_net(icebox.warmbootinfo_db[ic.device]["S1"], "")
 
 if wb_boot != "" or wb_s0 != "" or wb_s1 != "":
     text_func.append("SB_WARMBOOT (")

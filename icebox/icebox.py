@@ -1676,7 +1676,7 @@ iolatch_db = {
 }
 
 # The x, y cell locations of the WARMBOOT controls. Run tests/sb_warmboot.v
-# through icecube.sh to determine these values.
+# through icecube.sh to determine these values. The 384 has no SB_WARMBOOT.
 warmbootinfo_db = {
     "1k": {
         "BOOT": ( 12, 0, "fabout" ),
@@ -1703,11 +1703,6 @@ warmbootinfo_db = {
         "S0":   ( 33, 1, "fabout" ),
         "S1":   ( 33, 2, "fabout" ),
     },
-    "384": {
-        "BOOT": ( 6, 0, "fabout" ), #384?
-        "S0":   ( 7, 1, "fabout" ),
-        "S1":   ( 7, 2, "fabout" ),
-    }
 }
 
 noplls_db = {
