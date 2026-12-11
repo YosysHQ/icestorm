@@ -241,6 +241,10 @@ case "${ICEDEV:-hx1k-tq144}" in
                 iCEPACKAGE="SG48"
                 iCE40DEV="iCE5LP4K"
                 ;;
+        u4k-swg36)
+                iCEPACKAGE="SWG36"
+                iCE40DEV="iCE5LP4K"
+                ;;
 	*)
 		echo "ERROR: Invalid \$ICEDEV device config '$ICEDEV'."
 		exit 1
