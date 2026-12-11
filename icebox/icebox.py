@@ -1717,6 +1717,7 @@ noplls_db = {
     "1k-cb81": [ "1k" ],
     "1k-vq100": [ "1k" ],
     "384-qn32": [ "384" ],
+    "lm4k-swg25tr": [ "lm4k" ],
 }
 
 pllinfo_db = {
