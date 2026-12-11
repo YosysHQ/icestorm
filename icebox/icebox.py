@@ -1684,22 +1684,19 @@ warmbootinfo_db = {
         "S1":   ( 13, 2, "fabout" ),
     },
     "5k": {
-        # These are the right locations but may be the wrong order.
         "BOOT": ( 22, 0, "fabout" ),
         "S0":   ( 23, 0, "fabout" ),
         "S1":   ( 24, 0, "fabout" ),
     },
     "u4k": {
-        # These are the right locations but may be the wrong order.
         "BOOT": ( 22, 0, "fabout" ),
         "S0":   ( 23, 0, "fabout" ),
         "S1":   ( 24, 0, "fabout" ),
         },
     "lm4k": {
-        # These are the right locations but may be the wrong order.
-        "BOOT": ( 23, 0, "fabout" ),
-        "S0":   ( 24, 0, "fabout" ),
-        "S1":   ( 25, 1, "fabout" ),
+        "BOOT": ( 25, 1, "fabout" ),
+        "S0":   ( 23, 0, "fabout" ),
+        "S1":   ( 24, 0, "fabout" ),
     },
     "8k": {
         "BOOT": ( 31, 0, "fabout" ),
