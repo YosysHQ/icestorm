@@ -2164,7 +2164,7 @@ pllinfo_db = {
         "LOCK":                 (  1, 1, "neigh_op_bnl_1"),
         "BYPASS":               ( 19, 0, "fabout"),
         "RESETB":               ( 20, 0, "fabout"),
-        "LATCHINPUTVALUE":      ( 15, 0, "fabout"),
+        "LATCHINPUTVALUE":      ( 18, 0, "fabout"),
         "SDO":                  ( 32, 1, "neigh_op_bnr_3"),
         "SDI":                  ( 22, 0, "fabout"),
         "SCLK":                 ( 21, 0, "fabout"),
