@@ -6034,7 +6034,7 @@ extra_cells_db = {
             "CLKHFPU":                      (0, 19, "lutff_0/in_1"),
             "CLKHFEN":                      (0, 19, "lutff_7/in_3"),
             "CLKHF":                        (0, 19, "glb_netwk_4"),
-            "CLKLF_FABRIC":                 (0, 18, "slf_op_7"),
+            "CLKHF_FABRIC":                 (0, 18, "slf_op_7"),
             "CLKHF_DIV_1":                  (0, 16, "CBIT_4"),
             "CLKHF_DIV_0":                  (0, 16, "CBIT_3")
         },
