@@ -32,7 +32,7 @@
 #  include <unistd.h>
 #endif
 
-#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
+#if defined(__FreeBSD__) || defined(__NetBSD__)
 #  include <sys/sysctl.h>
 #endif
 
@@ -51,13 +51,11 @@ std::string proc_self_dirname()
 		buflen--;
 	return std::string(path, buflen);
 }
-#elif defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
+#elif defined(__FreeBSD__) || defined(__NetBSD__)
 std::string proc_self_dirname()
 {
 #ifdef __NetBSD__
 	int mib[4] = {CTL_KERN, KERN_PROC_ARGS, getpid(), KERN_PROC_PATHNAME};
-#elif __OpenBSD__
-	int mib[4] = {CTL_KERN, KERN_PROC_ARGS, KERN_PROC_ARGV, -1};
 #else
 	int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1};
 #endif
@@ -90,6 +88,20 @@ std::string proc_self_dirname()
 	uint32_t buflen = 0;
 	while (_NSGetExecutablePath(path, &buflen) != 0)
 		path = (char *) realloc((void *) path, buflen);
+	while (buflen > 0 && path[buflen-1] != '/')
+		buflen--;
+	return std::string(path, buflen);
+}
+#elif defined(__OpenBSD__)
+std::string proc_self_dirname()
+{
+	char path[PATH_MAX];
+	/* getexecpath() first appeared in OpenBSD 8.0 */
+	if (getexecpath(path, PATH_MAX) != 0) {
+		perror("getexecpath");
+		exit(EXIT_FAILURE);
+	}
+	size_t buflen = strlen(path);
 	while (buflen > 0 && path[buflen-1] != '/')
 		buflen--;
 	return std::string(path, buflen);
