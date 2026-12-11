@@ -1710,7 +1710,6 @@ warmbootinfo_db = {
 noplls_db = {
     "1k-swg16tr": [ "1k" ],
     "1k-cm36": [ "1k" ],
-    "1k-cm49": [ "1k" ],
     "8k-cm81": [ "8k_1" ],
     "8k-cm81:4k": [ "8k_1" ],
     "1k-qn84": [ "1k" ],
