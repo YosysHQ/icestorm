@@ -92,6 +92,20 @@ std::string proc_self_dirname()
 		buflen--;
 	return std::string(path, buflen);
 }
+#elif defined(__OpenBSD__)
+std::string proc_self_dirname()
+{
+	char path[PATH_MAX];
+	/* getexecpath() first appeared in OpenBSD 8.0 */
+	if (getexecpath(path, PATH_MAX) != 0) {
+		perror("getexecpath");
+		exit(EXIT_FAILURE);
+	}
+	size_t buflen = strlen(path);
+	while (buflen > 0 && path[buflen-1] != '/')
+		buflen--;
+	return std::string(path, buflen);
+}
 #elif defined(_WIN32)
 std::string proc_self_dirname()
 {
