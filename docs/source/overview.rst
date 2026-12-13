@@ -448,9 +448,8 @@ HDL design, please consider using the `verilog tag on
 stackoverflow <http://stackoverflow.com/questions/tagged/verilog>`__
 instead.
 
-For general discussions go to the `Yosys
-Subreddit <https://www.reddit.com/r/yosys/>`__ or `#yosys on freenode
-IRC <http://webchat.freenode.net/?channels=yosys>`__.
+For general discussions go to the `YosysHQ Discourse
+group <https://yosyshq.discourse.group>`__.
 
 If you have a bug report please file an issue on github. (`IceStorm
 Issue Tracker <https://github.com/YosysHQ/icestorm/issues>`__, `Yosys
@@ -711,9 +710,9 @@ Other FPGA bitstream documentation projects
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `ECP5 bitstream documentation (Project
-   Trellis) <https://github.com/SymbiFlow/prjtrellis>`__
+   Trellis) <https://github.com/YosysHQ/prjtrellis>`__
 -  `Xilinx 7-series bitstream documentation (Project
-   X-Ray) <https://github.com/SymbiFlow/prjxray>`__
+   X-Ray) <https://github.com/f4pga/prjxray>`__
 -  `Xilinx xc6slx9 documentation, Wolfgang
    Spraul <https://github.com/Wolfgang-Spraul/fpgatools>`__
 -  `From the bitstream to the netlist, Jean-Baptiste Note and Éric
