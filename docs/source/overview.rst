@@ -271,23 +271,23 @@ utility:
 Where are the Tools? How to install?
 ------------------------------------
 
-Installing prerequisites (this command is for Ubuntu 14.04):
+Installing prerequisites (this command is for Ubuntu):
 
 ::
 
    sudo apt-get install build-essential clang bison flex libreadline-dev \
-                        gawk tcl-dev libffi-dev git mercurial graphviz   \
-                        xdot pkg-config python python3 libftdi-dev \
-                        qt5-default python3-dev libboost-all-dev cmake libeigen3-dev
+                        gawk tcl-dev libffi-dev git graphviz   \
+                        xdot pkg-config python3 libftdi1-dev zlib1g-dev \
+                        python3-dev libboost-all-dev cmake libeigen3-dev
 
-On Fedora 24 the following command installs all prerequisites:
+On Fedora the following command installs all prerequisites:
 
 ::
 
    sudo dnf install make automake gcc gcc-c++ kernel-devel clang bison \
-                    flex readline-devel gawk tcl-devel libffi-devel git mercurial \
-                    graphviz python-xdot pkgconfig python python3 libftdi-devel \
-                    qt5-devel python3-devel boost-devel boost-python3-devel eigen3-devel
+                    flex readline-devel gawk tcl-devel libffi-devel git \
+                    graphviz python-xdot pkgconfig python3 libftdi-devel zlib-devel \
+                    python3-devel boost-devel boost-python3-devel eigen3-devel
 
 Note: All tools will be installed relative to /usr/local
 
@@ -318,7 +318,8 @@ tool, Arachne-PNR replacement):
 
    git clone --recursive https://github.com/YosysHQ/nextpnr nextpnr
    cd nextpnr
-   cmake -DARCH=ice40 -DCMAKE_INSTALL_PREFIX=/usr/local .
+   mkdir -p build && cd build
+   cmake .. -DARCH=ice40
    make -j$(nproc)
    sudo make install
 
@@ -327,10 +328,11 @@ synthesis):
 
 ::
 
-   git clone https://github.com/YosysHQ/yosys.git yosys
+   git clone --recurse-submodules https://github.com/YosysHQ/yosys.git yosys
    cd yosys
-   make -j$(nproc)
-   sudo make install
+   cmake -B build -DCMAKE_BUILD_TYPE=Release
+   cmake --build build --parallel $(nproc)
+   sudo cmake --install build --strip
 
 Both place and route tools (Arachne-PNR & NextPNR) convert the IceStorm
 text chip databases into the respective PNR binary chip databases during
