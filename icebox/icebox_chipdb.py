@@ -224,7 +224,7 @@ print()
 print(".gbufpin")
 for padin, pio in enumerate(ic.padin_pio_db()):
     if pio is None:
-        continue
+        pio = (-1, -1, -1) # global network without a pad
     entry = pio + (padin,)
     print(" ".join(["%d" % k for k in entry]))
 print()
