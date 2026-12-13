@@ -133,6 +133,10 @@ case "${ICEDEV:-hx1k-tq144}" in
                 iCEPACKAGE="CM36"
                 iCE40DEV="iCE40LP1K"
                 ;;
+        lp1k-cm36a)
+                iCEPACKAGE="CM36A"
+                iCE40DEV="iCE40LP1K"
+                ;;
         lp1k-cm49)
                 iCEPACKAGE="CM49"
                 iCE40DEV="iCE40LP1K"
@@ -197,6 +201,14 @@ case "${ICEDEV:-hx1k-tq144}" in
 		iCEPACKAGE="UWG30"
 		iCE40DEV="iCE40UP5K"
 		;;
+	up5k-fwg49)
+		iCEPACKAGE="FWG49"
+		iCE40DEV="iCE40UP5K"
+		;;
+	up5k-cm225)
+		iCEPACKAGE="CM225"
+		iCE40DEV="iCE40UP5K"
+		;;
 	lm4k-cm49)
 		iCEPACKAGE="CM49"
 		iCE40DEV="iCE40LM4K"
@@ -207,6 +219,10 @@ case "${ICEDEV:-hx1k-tq144}" in
 		;;
 	lm4k-swg25tr)
 		iCEPACKAGE="SWG25TR"
+		iCE40DEV="iCE40LM4K"
+		;;
+	lm4k-umg225)
+		iCEPACKAGE="UMG225"
 		iCE40DEV="iCE40LM4K"
 		;;
 	lm2k-cm49)
@@ -243,6 +259,18 @@ case "${ICEDEV:-hx1k-tq144}" in
                 ;;
         u4k-swg36)
                 iCEPACKAGE="SWG36"
+                iCE40DEV="iCE5LP4K"
+                ;;
+        u4k-cm36)
+                iCEPACKAGE="CM36"
+                iCE40DEV="iCE5LP4K"
+                ;;
+        u4k-cm225)
+                iCEPACKAGE="CM225"
+                iCE40DEV="iCE5LP4K"
+                ;;
+        u4k-swg30)
+                iCEPACKAGE="SWG30"
                 iCE40DEV="iCE5LP4K"
                 ;;
 	*)
