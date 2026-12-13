@@ -50,8 +50,18 @@ i.e., comment the first line (clang) and uncomment the second (gcc):
 error "Can't find iCE FTDI USB device (vendor_id 0x0403, device_id 0x6010)." while uploading code to FPGA (e.g., "iceprog example.bin")
 ---------------------------------------------------------------------------------------------------------------------------------------
 
-You need to unload the FTDI driver (notes below are from Mountain Lion,
-10.8.2). First check if it is running:
+The Apple FTDI serial port driver (or the one from FTDI, if installed)
+is using the device, so ``iceprog`` cannot open it.
+
+**Current macOS releases:** unloading a driver is normally not needed
+and ``iceprog`` can be run by any user. Make sure that no program has
+the serial port of the board (``/dev/cu.usbserial-*``) open. If
+``iceprog`` still cannot open the device, run it with ``sudo``: libusb
+1.0.25 or newer can detach the driver from the device, but only when
+run as root.
+
+**Older OSX releases:** you need to unload the FTDI driver (notes below
+are from Mountain Lion, 10.8.2). First check if it is running:
 
 ::
 
@@ -70,3 +80,12 @@ Try running ``iceprog example.bin`` again. It should be working now.
 
 Note: On newer OSes perhaps you need to also kextunload the
 ``com.apple.driver.AppleUSBFTDI`` driver.
+
+To use ``iceprog`` as any user on these releases, without unloading the
+driver each time, there are two options:
+
+-  Install the ``D2xxHelper`` package from FTDI. It keeps the serial
+   port driver away from FTDI devices, so all users can open them.
+   Note that the serial port of the board is then no longer available.
+-  Add a ``sudoers`` rule that allows running ``iceprog`` with ``sudo``
+   without a password.
