@@ -293,6 +293,11 @@ void mpsse_init(int ifnum, const char *devstr, bool slow_clock)
 	}
 
 	ftdi_init(&mpsse_ftdic);
+#if defined(__linux__) && (FTDI_VERSION >= 105)
+	/* Give the device back to the serial driver (ftdi_sio) when closing it,
+	 * so its /dev/ttyUSB port comes back. */
+	mpsse_ftdic.module_detach_mode = AUTO_DETACH_REATACH_SIO_MODULE;
+#endif
 	ftdi_set_interface(&mpsse_ftdic, ftdi_ifnum);
 
 	if (devstr != NULL) {
