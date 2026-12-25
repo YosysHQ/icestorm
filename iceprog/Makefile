@@ -9,6 +9,10 @@ LDLIBS += $(shell for pkg in libftdi1 libftdi; do $(PKG_CONFIG) --silence-errors
 CFLAGS += $(shell for pkg in libftdi1 libftdi; do $(PKG_CONFIG) --silence-errors --cflags $$pkg && exit; done; )
 endif
 
+# libftdi's version as a number (105 for 1.5), or 0 when unknown.
+FTDI_VERSION := $(shell $(PKG_CONFIG) --silence-errors --modversion libftdi1 | awk -F. '{print $$1 * 100 + $$2}')
+CFLAGS += -DFTDI_VERSION=$(or $(FTDI_VERSION),0)
+
 all: $(PROGRAM_PREFIX)iceprog$(EXE)
 
 $(PROGRAM_PREFIX)iceprog$(EXE): iceprog.o mpsse.o
